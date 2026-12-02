@@ -93,9 +93,6 @@ warn_unreachable = true
 ignore_errors = true
 
 [tool.numpydoc_validation]
-# We have agreed a that some of the numpydoc rules that we are going to ignore.
-# Our repositories are going to have extra rules that they are ignoring that is expected, but they are not included here.
-# https://numpydoc.readthedocs.io/en/latest/validation.html#validation-checks
 checks = [
     "all",  # Enable all numpydoc validation rules, apart from the following:
 
