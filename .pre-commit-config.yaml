@@ -57,13 +57,13 @@ repos:
 # In terms of ordering: hooks that modify files should be placed before hooks that do not.
 
 -   repo: https://github.com/adamchainz/blacken-docs
-    rev: 1.20.0
+    rev: 1.21.0
     hooks:
     -   id: blacken-docs
         types: [file, rst]
 
 -   repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: "v0.17.3"
+    rev: "v0.17.6"
     hooks:
     -   id: ruff-check
         types: [file, python]
@@ -86,7 +86,7 @@ repos:
         additional_dependencies: [tomli]
 
 -   repo: https://github.com/pre-commit/mirrors-mypy
-    rev: 'v2.4.0'
+    rev: 'v2.4.1'
     hooks:
     -   id: mypy
         exclude: 'noxfile\.py|docs/conf\.py|^tests/'  # NB controlling this in pyproject.toml DOES NOT WORK, as MyPy doesn't apply excludes to a passed list of (changed) files
@@ -118,6 +118,6 @@ repos:
     - id: validate-pyproject
 
 -   repo: https://github.com/zizmorcore/zizmor-pre-commit
-    rev: v1.31.1
+    rev: v1.33.1
     hooks:
     - id: zizmor
