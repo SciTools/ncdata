@@ -1,0 +1,1 @@
+Align CI with scitools templating standards.
