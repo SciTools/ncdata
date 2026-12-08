@@ -299,6 +299,10 @@ _parser.add_argument(
 
 if __name__ == "__main__":
     args = _parser.parse_args(sys.argv[1:])
+    # Clobber sys.argv after parsing, as the doctest functions check it even when
+    #  called directly :-(
+    sys.argv = sys.argv[:1]
+
     if not args.paths:
         _parser.print_help()
     else:
