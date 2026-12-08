@@ -160,7 +160,8 @@ ignore = [
 ]
 [tool.ruff]
 extend-exclude = [
-    "docs/conf.py",  # based on Sphix template, is too different to be worth checking.
+    "docs/conf.py",  # based on Sphinx template, is too different to be worth checking.
+    "tools/run_doctests.py",  # based on SciTools template, checked with different rules elsewhere
 ]
 line-length = 88
 src = ["lib"]
