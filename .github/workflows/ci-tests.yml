@@ -105,6 +105,10 @@ jobs:
             iris-repo/requirements/py314.yml > "${RUNNER_TEMP}/iris-env.yml"
           conda env update --file "${RUNNER_TEMP}/iris-env.yml"
           conda install --yes --override-channels --channel conda-forge --file requirements/test-requirements.txt
+          echo "<<CONDA LIST DEBUG START"
+          echo "Conda content before dev installs..."
+          conda list
+          echo "CONDA LIST DEBUG STOP>>"
 
       - name: "Install Iris (main branch, development install)"
         if: matrix.iris == 'main'
@@ -112,10 +116,16 @@ jobs:
         run: |
           python -m pip install --no-deps --editable .
           # conda remove --yes --force ncdata
+          echo "<<TRIAL import iris"
+          python -c "import iris; print(iris.__version__)"
+          echo "TRIAL import iris>>"
 
       - name: "Install repo-under-test"
         run: |
           python -m pip install --no-deps --editable .
+          echo "<<TRIAL import ncdata"
+          python -c "import ncdata; print(ncdata.__version__)"
+          echo "TRIAL import ncdata>>"
 
       - name: "Conda info"
         run: |
