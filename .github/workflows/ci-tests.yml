@@ -87,7 +87,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: SciTools/iris
-          ref: main
+          ref: 2b0e497b33d8916c57c78556a4298a2f642379dc
           path: iris-repo
           fetch-depth: 0
           persist-credentials: false
