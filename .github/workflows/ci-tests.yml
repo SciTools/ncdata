@@ -111,7 +111,7 @@ jobs:
         working-directory: iris-repo
         run: |
           python -m pip install --no-deps --editable .
-          conda remove --yes --force ncdata
+          # conda remove --yes --force ncdata
 
       - name: "Install repo-under-test"
         run: |
