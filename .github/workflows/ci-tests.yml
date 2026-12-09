@@ -106,6 +106,9 @@ jobs:
           echo "<<CONDA ENV-LIST DEBUG END>>"
           awk '/^# *(O|o)ptional dep|^# *(D|d)ocumentation dep/ {skip=1; next} /^# [A-Z]/ {skip=0} !skip' \
             iris-repo/requirements/py314.yml > "${RUNNER_TEMP}/iris-env.yml"
+          echo "<<INITIAL REQS DEBUG START"
+          cat "${RUNNER_TEMP}/iris-env.yml"
+          echo "INITIAL REQS DEBUG END>>"
           conda env update --file "${RUNNER_TEMP}/iris-env.yml"
           conda install --yes --override-channels --channel conda-forge --file requirements/test-requirements.txt
           echo "<<CONDA LIST DEBUG START"
