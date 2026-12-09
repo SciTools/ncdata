@@ -24,32 +24,41 @@ concurrency:
 
 jobs:
   tests:
-    name: "Test session=${{ matrix.session }}  Python=${{ matrix.python-version }}"
+    name: "session=${{ matrix.session }} Python=${{ matrix.python-version }} Iris=${{ matrix.iris }}"
     runs-on: ubuntu-latest
     permissions:
       contents: read
     strategy:
       fail-fast: false
       matrix:
-        session: ["tests", "doctests-docs", "doctests-api"]
-        python-version: ["3.10", "3.11", "3.12", "3.13", "3.14"]
-        exclude:
-          - session: "doctests-docs"
+        include:
+          # Test suite against each supported Python, with the released Iris.
+          - session: "tests"
             python-version: "3.10"
-          - session: "doctests-docs"
+            iris: "release"
+          - session: "tests"
             python-version: "3.11"
-          - session: "doctests-docs"
+            iris: "release"
+          - session: "tests"
             python-version: "3.12"
+            iris: "release"
+          - session: "tests"
+            python-version: "3.13"
+            iris: "release"
+          - session: "tests"
+            python-version: "3.14"
+            iris: "release"
+          # Doctests, on the latest Python only.
           - session: "doctests-docs"
-            python-version: "3.13"
+            python-version: "3.14"
+            iris: "release"
           - session: "doctests-api"
-            python-version: "3.10"
-          - session: "doctests-api"
-            python-version: "3.11"
-          - session: "doctests-api"
-            python-version: "3.12"
-          - session: "doctests-api"
-            python-version: "3.13"
+            python-version: "3.14"
+            iris: "release"
+          # Test suite on latest Python, with Iris installed from its main branch.
+          - session: "iris-latest"
+            python-version: "3.14"
+            iris: "main"
 
     defaults:
       run:
@@ -73,13 +82,56 @@ jobs:
           channels: conda-forge
           show-channel-urls: true
 
-      - name: "Install dependencies"
+      - name: "Fetch Iris repository (main branch)"
+        if: matrix.iris == 'main'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: SciTools/iris
+          ref: main
+          path: iris-repo
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: "Install dependencies (released Iris)"
+        if: matrix.iris == 'release'
         run: |
-          conda install --yes numpy pytest pytest-mock iris xarray filelock requests zarr aiohttp fsspec "python-xxhash<4.0"
+          conda install --yes --override-channels --channel conda-forge --file requirements/test-requirements.txt iris
+
+      - name: "Install dependencies (Iris main branch)"
+        if: matrix.iris == 'main'
+        run: |
+          # Use Iris's setup, core, test and pin sections: drop only the optional and documentation sections.
+          echo "<<CONDA ENV-LIST DEBUG START"
+          conda env list
+          echo "<<CONDA ENV-LIST DEBUG END>>"
+          awk '/^# *(O|o)ptional dep|^# *(D|d)ocumentation dep/ {skip=1; next} /^# [A-Z]/ {skip=0} !skip' \
+            iris-repo/requirements/py314.yml > "${RUNNER_TEMP}/iris-env.yml"
+          echo "<<INITIAL REQS DEBUG START"
+          cat "${RUNNER_TEMP}/iris-env.yml"
+          echo "INITIAL REQS DEBUG END>>"
+          conda env update --file "${RUNNER_TEMP}/iris-env.yml"
+          conda activate iris-dev
+          conda install --yes --override-channels --channel conda-forge --file requirements/test-requirements.txt
+          echo "<<CONDA LIST DEBUG START"
+          conda list --explicit
+          echo "CONDA LIST DEBUG END>>"
+
+      - name: "Install Iris (main branch, development install)"
+        if: matrix.iris == 'main'
+        working-directory: iris-repo
+        run: |
+          python -m pip install --no-deps --editable .
+          # conda remove --yes --force ncdata
+          echo "<<TRIAL import iris"
+          python -c "import iris; print(iris.__version__)"
+          echo "TRIAL import iris>>"
 
       - name: "Install repo-under-test"
         run: |
           python -m pip install --no-deps --editable .
+          echo "<<TRIAL import ncdata"
+          python -c "import ncdata; print(ncdata.__version__)"
+          echo "TRIAL import ncdata>>"
 
       - name: "Conda info"
         run: |
@@ -94,7 +146,7 @@ jobs:
           mv iris-test-data-${IRIS_TEST_DATA_VERSION} ${GITHUB_WORKSPACE}/iris_test_data_download
 
       - name: "Run tests"
-        if: matrix.session == 'tests'
+        if: matrix.session == 'tests' || matrix.session == 'iris-latest'
         run: |
           ls ${GITHUB_WORKSPACE}/iris_test_data_download/test_data
           OVERRIDE_TEST_DATA_REPOSITORY=${GITHUB_WORKSPACE}/iris_test_data_download/test_data PYTHONPATH=./tests:$PYTHONPATH pytest -v ./tests
@@ -102,11 +154,9 @@ jobs:
       - name: "Run doctests: Docs"
         if: matrix.session == 'doctests-docs'
         run: |
-          cd docs
-          pytest --doctest-glob="*.rst" --doctest-continue-on-failure
+          tools/run_doctests.py -v "./docs/**/*.rst"
 
       - name: "Run doctests: API"
         if: matrix.session == 'doctests-api'
         run: |
-          cd lib
-          pytest --doctest-modules --doctest-continue-on-failure
+          tools/run_doctests.py -v -mr ncdata
