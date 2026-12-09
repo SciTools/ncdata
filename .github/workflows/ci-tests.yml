@@ -101,14 +101,16 @@ jobs:
         if: matrix.iris == 'main'
         run: |
           # Use Iris's setup, core, test and pin sections: drop only the optional and documentation sections.
+          echo "<<CONDA ENV-LIST DEBUG START"
+          conda env list
+          echo "<<CONDA ENV-LIST DEBUG END>>"
           awk '/^# *(O|o)ptional dep|^# *(D|d)ocumentation dep/ {skip=1; next} /^# [A-Z]/ {skip=0} !skip' \
             iris-repo/requirements/py314.yml > "${RUNNER_TEMP}/iris-env.yml"
           conda env update --file "${RUNNER_TEMP}/iris-env.yml"
           conda install --yes --override-channels --channel conda-forge --file requirements/test-requirements.txt
           echo "<<CONDA LIST DEBUG START"
-          echo "Conda content before dev installs..."
-          conda list
-          echo "CONDA LIST DEBUG STOP>>"
+          conda list --explicit
+          echo "CONDA LIST DEBUG END>>"
 
       - name: "Install Iris (main branch, development install)"
         if: matrix.iris == 'main'
