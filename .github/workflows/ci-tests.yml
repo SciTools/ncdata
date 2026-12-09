@@ -110,6 +110,7 @@ jobs:
           cat "${RUNNER_TEMP}/iris-env.yml"
           echo "INITIAL REQS DEBUG END>>"
           conda env update --file "${RUNNER_TEMP}/iris-env.yml"
+          conda activate iris-dev
           conda install --yes --override-channels --channel conda-forge --file requirements/test-requirements.txt
           echo "<<CONDA LIST DEBUG START"
           conda list --explicit
