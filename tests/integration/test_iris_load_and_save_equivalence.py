@@ -13,12 +13,13 @@ Testcases start as netcdf files.
 from subprocess import check_output
 
 import iris
+from packaging.version import Version
 import pytest
 
 from ncdata.netcdf4 import from_nc4, to_nc4
 from ncdata.utils import dataset_differences
 
-from tests import NCDUMP_PATHSTR, version_tuple
+from tests import NCDUMP_PATHSTR
 from tests.data_testcase_schemas import session_testdir, standard_testcase
 from tests.integration.equivalence_testing_utils import (
     adjust_chunks,
@@ -60,7 +61,7 @@ def test_load_direct_vs_viancdata(standard_testcase, use_irislock, adjust_chunks
         # TODO: fix in Nc4VariableLike, when we are sure of the interpretation
         "label_and_climate__small_FC_167_mon_19601101",
     ]
-    if version_tuple(iris.__version__) < version_tuple("3.13"):
+    if Version(iris.__version__) < Version("3.13"):
         # TODO: remove backwards compatibility when we drop Python 3.10 support
         specific_excludes.extend(
             [
@@ -129,7 +130,7 @@ def test_save_direct_vs_viancdata(standard_testcase, tmp_path):
         "unstructured_grid__mesh_C12",
         "ugrid__21_triangle_example",
     ]
-    if version_tuple(iris.__version__) < version_tuple("3.13"):
+    if Version(iris.__version__) < Version("3.13"):
         # TODO: remove backwards compatibility when we drop Python 3.10 support
         specific_excludes.append("theta_nodal_xios")
     if any(

@@ -11,3 +11,4 @@ zarr
 aiohttp
 fsspec
 python-xxhash<4.0
+packaging
