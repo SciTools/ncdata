@@ -44,5 +44,6 @@ jobs:
 
       - name: Fail Workflow On Link Errors
         if: ${{ fromJSON(steps.lychee.outputs.exit_code) != 0 }}
-        run:
-          exit ${{ fromJSON(steps.lychee.outputs.exit_code) }}
+        env:
+          LYCHEE_EXIT_CODE: ${{ fromJSON(steps.lychee.outputs.exit_code) }}
+        run: exit "$LYCHEE_EXIT_CODE"
