@@ -103,7 +103,7 @@ jobs:
           # Use Iris's setup, core, test and pin sections: drop only the optional and documentation sections.
           awk '/^# *(O|o)ptional dep|^# *(D|d)ocumentation dep/ {skip=1; next} /^# [A-Z]/ {skip=0} !skip' \
             iris-repo/requirements/py314.yml > "${RUNNER_TEMP}/iris-env.yml"
-          conda env update --file "${RUNNER_TEMP}/iris-env.yml"
+          conda env update --prefix "$CONDA_PREFIX" --file "${RUNNER_TEMP}/iris-env.yml"
           conda install --yes --override-channels --channel conda-forge --file requirements/test-requirements.txt
 
       - name: "Install Iris (main branch, development install)"
@@ -111,7 +111,6 @@ jobs:
         working-directory: iris-repo
         run: |
           python -m pip install --no-deps --editable .
-          conda remove --yes --force ncdata
 
       - name: "Install repo-under-test"
         run: |
