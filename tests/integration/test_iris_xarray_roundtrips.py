@@ -16,6 +16,7 @@ import dask.array as da
 import iris
 import netCDF4
 import numpy as np
+from packaging.version import Version
 import pytest
 import xarray
 
@@ -26,7 +27,7 @@ from ncdata.threadlock_sharing import lockshare_context
 from ncdata.utils import dataset_differences
 from ncdata.xarray import from_xarray
 
-from tests import NCDUMP_PATHSTR, version_tuple
+from tests import NCDUMP_PATHSTR
 from tests.data_testcase_schemas import (
     BAD_LOADSAVE_TESTCASES,
     session_testdir,
@@ -95,7 +96,7 @@ def test_roundtrip_ixi(standard_testcase, use_irislock, adjust_chunks):
             "unstructured",
         ]
     )
-    if version_tuple(iris.__version__) < version_tuple("3.16"):
+    if Version(iris.__version__) < Version("3.16"):
         # TODO: remove backwards compatibility when we drop Python 3.11 support
         exclude_case_keys.extend(
             [
