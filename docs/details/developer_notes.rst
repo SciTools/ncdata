@@ -94,8 +94,9 @@ Release actions
 
     #. create a new env with test dependencies
 
-       * ``$ conda create -n ncdtmp python=3.13 iris xarray filelock requests pytest pip``
-       * ( N.B. 'filelock' and 'requests' are *test dependencies* of iris )
+       * ``$ conda create -n ncdtmp --file requirements/test-requirements.txt python=3.14 iris pip``
+       * ( python + iris are not in the file, to support version testing. pip is only needed here. )
+       * ``$ conda activate ncdtmp``
 
     #. install the new package with
 
