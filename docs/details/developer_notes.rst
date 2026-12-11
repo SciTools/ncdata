@@ -94,9 +94,8 @@ Release actions
 
     #. create a new env with test dependencies
 
-       * ``$ conda create -n ncdtmp --file requirements/test-requirements.txt``
-       * ``$ conda install -n ncdtmp iris pip``
-       * ( N.B. 'iris' is separated to allow installation from conda-forge OR source )
+       * ``$ conda create -n ncdtmp --file requirements/test-requirements.txt python=3.14 iris pip``
+       * ( python + iris are not in the file, to support version testing. pip is only needed here. )
        * ``$ conda activate ncdtmp``
 
     #. install the new package with
