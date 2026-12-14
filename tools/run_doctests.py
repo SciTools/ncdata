@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""CLI runner interface for Python doctests.
-
-TODO this utility should be templated for easy code sharing across repos.
-"""
+"""CLI runner interface for Python doctests."""
 
 import argparse
 import doctest
