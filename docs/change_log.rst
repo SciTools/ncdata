@@ -25,6 +25,33 @@ Summary of key features by release number.
 
 .. towncrier release notes start
 
+ncdata 0.4.1. (2026-12-14)
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+A release mostly to restore ncdata working with Iris >= 3.16
+
+Bug Fixes
+^^^^^^^^^
+
+- https://github.com/ESadek-MO : Correct homepage github link (`ISSUE#209 <https://github.com/SciTools/ncdata/pull/209>`_)
+- https://github.com/pp-mo : Fix for Iris>= 3.17 (`ISSUE#273 <https://github.com/SciTools/ncdata/pull/273>`_)
+
+
+Developer and Internal changes
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- https://github.com/trexfeathers : Test against latest Iris (`ISSUE#189 <https://github.com/SciTools/ncdata/pull/189>`_)
+- https://github.com/syahra712 : Replaced the deprecated licence configuration in ``pyproject.toml`` with an SPDX licence expression. (`ISSUE#261 <https://github.com/SciTools/ncdata/pull/261>`_)
+- https://github.com/pp-mo : Adopt custom pure-python doctest runner (`ISSUE#263 <https://github.com/SciTools/ncdata/pull/263>`_)
+- https://github.com/pp-mo : Align CI with scitools templating standards. (`ISSUE#280 <https://github.com/SciTools/ncdata/pull/280>`_)
+
+New contributors
+^^^^^^^^^^^^^^^^
+
+- @syahra712 made their first contribution in https://github.com/SciTools/ncdata/pull/268
+- @ESadek-MO made their first contribution in https://github.com/SciTools/ncdata/pull/290
+
+
+
 ncdata 0.4.0 (2026-09-25)
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 A release to support Iris >= v3.16 and xarray > v2026.02.
