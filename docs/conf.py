@@ -19,7 +19,9 @@ https://www.sphinx-doc.org/en/master/usage/configuration.html
 # import os
 # import sys
 # sys.path.insert(0, os.path.abspath('.'))
-from ncdata._version import version_tuple
+from packaging.version import Version
+
+from ncdata import __version__
 
 # -- Project information -----------------------------------------------------
 
@@ -28,10 +30,10 @@ copyright = "2023, SciTools"
 author = "SciTools"
 
 # The complete version, including alpha/beta/rc tags
-version_parts = [str(part) for part in version_tuple]
-release = ".".join(version_parts)
-# A version string omitting extra segments, e.g. "v0.2.0.dev3"
-version = ".".join(version_parts[:4])
+parsed_version = Version(__version__)
+release = str(parsed_version)
+# The release segments without pre-release, development, or local metadata.
+version = ".".join(str(part) for part in parsed_version.release)
 
 # -- General configuration ---------------------------------------------------
 

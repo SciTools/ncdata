@@ -1,0 +1,14 @@
+# Conda packages needed to run the ncdata tests and doctests in CI.
+# Iris is installed separately, as it may be a release or the main branch.
+# Usage: conda install --file requirements/test-requirements.txt
+numpy
+pytest
+pytest-mock
+xarray
+filelock
+requests
+zarr
+aiohttp
+fsspec
+python-xxhash<4.0
+packaging
