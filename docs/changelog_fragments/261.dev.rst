@@ -1,1 +1,0 @@
-Replaced the deprecated licence configuration in ``pyproject.toml`` with an SPDX licence expression.

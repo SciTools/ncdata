@@ -1,1 +1,0 @@
-Adopt custom pure-python doctest runner
