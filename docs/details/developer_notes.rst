@@ -71,7 +71,16 @@ Release actions
 
     #. start with ``$ towncrier build``
 
-    #. ensure all major changes + PRs are referenced in the :ref:`change_notes` section.
+    #. ensure all significant changes + PRs are referenced in the :ref:`change_notes` section
+
+    #. make a draft GitHub release and generate full release notes for reference
+
+    #. handle any 'orphan' changes with no associated Issue by creating an issue,
+       or just assign to the PR instead
+
+    #. attribute each change to an author by GitHub i.d. (use draft release notes for reference)
+
+    #. include a section welcoming new contributors, if any
 
 #. Cut a release on GitHub
 
